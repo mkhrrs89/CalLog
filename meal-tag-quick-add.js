@@ -1,4 +1,4 @@
-(function installMealTagQuickAdd() {
+setTimeout(function installMealTagQuickAdd() {
   'use strict';
   if (!window.App || App.__mealTagQuickAddInstalled) return;
   App.__mealTagQuickAddInstalled = true;
@@ -95,4 +95,4 @@
     event.preventDefault();
     App.openAddSheetForMealTag(button.dataset.logMealTagId || '');
   }, true);
-})();
+}, 0);
