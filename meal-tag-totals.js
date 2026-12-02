@@ -60,7 +60,7 @@
       return a.firstEntryIndex - b.firstEntryIndex;
     });
 
-    return orderedGroups.map(({ name, tagId, items }) => {
+    return orderedGroups.map(({ name, tagId, items, untagged }) => {
       const groupTotal = items.reduce(
         (sum, entry) => sum + Number(entry.calories || 0),
         0
@@ -69,15 +69,25 @@
         ? ` data-meal-tag-id="${this.attr(tagId)}" data-meal-tag-name="${this.attr(name)}"`
         : '';
 
+      // Current meal tags and Untagged are selectable destinations.
+      // Historical tags no longer in Settings remain display-only.
+      const loggable = Boolean(tagId || untagged);
+      const addAttribute = `data-log-meal-tag-id="${this.attr(tagId)}"`;
+      const title = loggable
+        ? `<button type="button" class="meal-tag-add-trigger" ${addAttribute} aria-label="Add food to ${this.attr(name)}">${this.esc(name)}</button>`
+        : `<span>${this.esc(name)}</span>`;
+      const empty = loggable
+        ? `<button type="button" class="meal-tag-empty" ${addAttribute} aria-label="Add food to ${this.attr(name)}">Drop foods here</button>`
+        : '<div class="meal-tag-empty">Drop foods here</div>';
       return `
         <section class="meal-tag-group"${dropAttributes}>
           <div class="group-head">
-            <span>${this.esc(name)}</span>
+            ${title}
             <span class="group-total">${this.formatNumber(groupTotal)} cal</span>
           </div>
           <div class="entry-list">${items.length
             ? items.map(entry => this.entryRowHtml(entry, tags)).join('')
-            : '<div class="meal-tag-empty" aria-label="Empty meal tag">Drop foods here</div>'}</div>
+            : empty}</div>
         </section>`;
     }).join('');
   };
