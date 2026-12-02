@@ -1,4 +1,4 @@
-const CACHE = 'foodlog-v83';
+const CACHE = 'foodlog-v84';
 const ASSETS = [
   './',
   './index.html',
