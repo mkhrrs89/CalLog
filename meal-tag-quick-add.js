@@ -85,9 +85,16 @@ setTimeout(function installMealTagQuickAdd() {
   App.updateAddSearch = function(query) {
     const contextTag = activeTagId();
     if (contextTag !== null && !String(query || '').trim()) {
+      // Preserve the existing collapsed global Recent list beneath the new
+      // meal-specific history, rather than removing a previous feature.
+      const result = originalUpdateAddSearch.call(this, query);
       const target = document.getElementById('addSearchResults');
-      if (target) target.innerHTML = this.mealTagRecentSuggestionsHtml(contextTag);
-      return;
+      if (target) {
+        const existing = target.innerHTML;
+        const globalRecent = existing.includes('add-food-recent-details') ? existing : '';
+        target.innerHTML = this.mealTagRecentSuggestionsHtml(contextTag) + globalRecent;
+      }
+      return result;
     }
     return originalUpdateAddSearch.call(this, query);
   };
