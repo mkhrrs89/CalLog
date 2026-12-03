@@ -46,3 +46,30 @@
     transition: none;
   }
 }
+
+/* Meal-tag shortcuts show actual log history above the existing collapsed
+   global Recent list. Only this view gets a taller scrollable result area. */
+#addSearchResults:has(.meal-tag-recent-suggestions) {
+  max-height: min(35dvh, 330px);
+}
+.meal-tag-recent-suggestions {
+  display: grid;
+  gap: 0.42rem;
+  min-width: 0;
+}
+.meal-tag-recent-heading {
+  margin: 0.1rem 0 0;
+}
+.meal-tag-recent-item .food-icon-text {
+  min-width: 0;
+}
+.meal-tag-recent-item .food-icon-text strong {
+  overflow-wrap: anywhere;
+}
+.meal-tag-recent-calories {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: var(--muted);
+}
