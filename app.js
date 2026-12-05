@@ -1890,7 +1890,13 @@ const App = {
 
   lineChart(series, unit = '') {
     if (!series.length) return '<div class="empty-state">No data yet.</div>';
-    const width = Math.max(360, Math.min(980, series.length * 28));
+    // The calorie chart must use a phone-sized SVG viewBox, not squeeze
+    // its wide desktop viewBox into a tall mobile CSS box (letterboxing it).
+    const isMobileChart = unit === 'calories' && (
+      window.matchMedia('(max-width: 719px)').matches
+      || document.documentElement.classList.contains('foodlog-force-phone-layout')
+    );
+    const width = isMobileChart ? 360 : Math.max(360, Math.min(980, series.length * 28));
     const height = unit === 'calories' ? 340 : 210;
     const pad = { l: 42, r: 12, t: 14, b: 34 };
     const max = Math.max(1, ...series.map(item => item.value));
