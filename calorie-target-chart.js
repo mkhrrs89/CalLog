@@ -60,7 +60,11 @@
       return originalLineChart.call(this, series, unit);
     }
 
-    const width = Math.max(360, Math.min(980, series.length * 28));
+    // Match the phone-sized plot in App.lineChart so the target overlay and
+    // grid fill the existing 340px chart height instead of being letterboxed.
+    const isMobileChart = window.matchMedia('(max-width: 719px)').matches
+      || document.documentElement.classList.contains('foodlog-force-phone-layout');
+    const width = isMobileChart ? 360 : Math.max(360, Math.min(980, series.length * 28));
     const height = 340;
     const pad = { l: 42, r: 12, t: 14, b: 34 };
     const max = Math.max(1, target, ...series.map(item => item.value));
