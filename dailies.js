@@ -124,7 +124,7 @@ setTimeout(function installDailies() {
       .sort((a, b) => {
         const aa = this.normalizeName(a.name), bb = this.normalizeName(b.name);
         if (search && aa.startsWith(search) !== bb.startsWith(search)) return aa.startsWith(search) ? -1 : 1;
-        return Date.parse(b.lastUsedAt || 0) - Date.parse(a.lastUsedAt || 0) ||
+        return (Date.parse(b.lastUsedAt || '') || 0) - (Date.parse(a.lastUsedAt || '') || 0) ||
           a.name.localeCompare(b.name);
       }).slice(0, 12);
     container.innerHTML = matching.map(food =>
@@ -153,7 +153,15 @@ setTimeout(function installDailies() {
       `<option value="${this.attr(portion.key)}">${this.esc(portion.name)} · ${this.formatNumber(portion.calories)} cal</option>`
     ).join('');
     const oldPortion = savedPreset ? selectedPortion(food, savedPreset) : null;
-    portionSelect.value = oldPortion?.key || 'default';
+    if (savedPreset && !oldPortion) {
+      const missingPortion = document.createElement('option');
+      missingPortion.value = '__missing__';
+      missingPortion.textContent = 'Missing serving portion — choose replacement';
+      portionSelect.appendChild(missingPortion);
+      portionSelect.value = missingPortion.value;
+    } else {
+      portionSelect.value = oldPortion?.key || 'default';
+    }
     multiplierInput.value = savedPreset?.multiplier ?? 1;
     const mealTagId = savedPreset ? savedPreset.mealTagId
       : (this.cache.tags.some(t => t.id === food.defaultMealTagId) ? food.defaultMealTagId : '');
@@ -313,11 +321,11 @@ setTimeout(function installDailies() {
       if (button?.isConnected) button.disabled = false;
     }
     if (failure) {
-      this.showToast(`${count} dailies logged. Could not finish; tap again to retry missing items.`);
+      this.showToast(`${count} logged; interrupted. Tap again to finish missing dailies.`);
     } else if (count) {
-      this.showToast(`${count} dail${count === 1 ? 'y' : 'ies'} logged${missing ? ` · ${missing} need attention in Settings` : ''}`);
+      this.showToast(`${count} dail${count === 1 ? 'y' : 'ies'} logged${missing ? ` · ${missing} need${missing === 1 ? 's' : ''} attention in Settings` : ''}`);
     } else if (missing) {
-      this.showToast(`${missing} dailies need attention in Settings`);
+      this.showToast(`${missing} dail${missing === 1 ? 'y needs' : 'ies need'} attention in Settings`);
     } else {
       this.showToast(`Dailies already logged for ${this.formatDate(date)}`);
     }
