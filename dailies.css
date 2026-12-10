@@ -1,0 +1,61 @@
+/* CalLog Dailies: saved food/recipe presets, portion and meal-tag controls. */
+.quick-log-header-actions { margin-left: auto; display: flex; gap: 0.4rem; flex: 0 0 auto; }
+#logDailiesButton { white-space: nowrap; }
+.dailies-settings .section-title { align-items: flex-start; gap: 0.65rem; }
+.dailies-settings .section-title h2 { margin-bottom: 0.3rem; }
+.dailies-settings .section-title p { margin-bottom: 0; max-width: 35rem; }
+.dailies-list { display: grid; gap: 0.55rem; margin-top: 0.8rem; }
+.dailies-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  background: var(--panel-2);
+}
+.dailies-item-invalid { border-style: dashed; }
+.dailies-item-main { display: flex; align-items: center; min-width: 0; gap: 0.75rem; flex: 1 1 auto; }
+.dailies-item-main .food-icon-text { min-width: 0; }
+.dailies-item-main strong, .dailies-item-main .tiny { display: block; overflow-wrap: anywhere; }
+.dailies-item-main .tiny { margin-top: 0.25rem; }
+.dailies-item-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 0.35rem; }
+.dailies-explainer { margin: 0.75rem 0 0; }
+.dailies-selected-food {
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  font-weight: 740;
+  overflow-wrap: anywhere;
+}
+.dailies-food-matches { display: grid; gap: 0.3rem; overflow-y: auto; max-height: 170px; }
+.dailies-food-match {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.7rem;
+  background: var(--panel-2);
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  min-width: 0;
+}
+.dailies-food-match .food-name { min-width: 0; overflow-wrap: anywhere; }
+.dailies-food-match .tiny { flex: 0 0 auto; white-space: nowrap; }
+.dailies-food-match:active { background: var(--accent-soft); }
+#dailiesFields[hidden] { display: none !important; }
+.dailies-editor .actions { margin-top: 0.35rem; }
+@media (max-width: 719px) {
+  .quick-log-header-actions { gap: 0.3rem; }
+  #logDailiesButton { padding: 0.48rem 0.65rem; font-size: 0.77rem; }
+  .dailies-settings .section-title .btn { white-space: nowrap; }
+  .dailies-item { align-items: flex-start; flex-wrap: wrap; }
+  .dailies-item-actions { margin-left: auto; }
+  .dailies-editor .dailies-food-matches { max-height: 140px; }
+}
