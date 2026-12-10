@@ -376,7 +376,10 @@ const App = {
         <section class="section">
           <div class="section-title">
             <h2>Quick Log</h2>
-            <button class="btn ghost small-btn" onclick="App.go('foods')">Manage foods</button>
+            <div class="actions quick-log-header-actions">
+              <button type="button" class="btn primary small-btn" id="logDailiesButton" onclick="App.logDailies()">Log Dailies</button>
+              <button class="btn ghost small-btn" onclick="App.go('foods')">Manage foods</button>
+            </div>
           </div>
           ${pinned.length ? `
             <div class="quick-grid">
