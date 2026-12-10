@@ -263,6 +263,9 @@ setTimeout(function installDailies() {
         .map(e => e.dailyPresetId));
       this.afterLog = async function() {};
       for (const preset of all) {
+        // The batch is bound to the date selected when Log Dailies was tapped.
+        // Never let navigation during a long write redirect later entries.
+        if (this.view.date !== date) { failure = true; break; }
         if (doneIds.has(preset.id)) { alreadyLogged++; continue; }
         const food = this.cache.foods.find(f => f.id === preset.foodId);
         const portion = selectedPortion(food, preset);
@@ -312,12 +315,12 @@ setTimeout(function installDailies() {
       failure = true;
     } finally {
       this.afterLog = afterLog;
-      this.__dailiesBusy = false;
       try {
         await this.refreshCache();
         if (count) this.view.bumpTotal = true;
         await this.render();
       } catch (error) { console.error('Could not refresh Dailies view', error); }
+      this.__dailiesBusy = false;
       if (button?.isConnected) button.disabled = false;
     }
     if (failure) {
