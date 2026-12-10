@@ -1,4 +1,4 @@
-const CACHE = 'foodlog-v86';
+const CACHE = 'foodlog-v87';
 const ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,8 @@ const ASSETS = [
   './food-source-controls.js',
   './quick-log-remove.js',
   './meal-tag-quick-add.js',
+  './dailies.js',
+  './dailies.css',
   './add-food-recent-collapse.js',
   './add-food-recent-collapse.css',
   './manual-entry-search-separation.js',
